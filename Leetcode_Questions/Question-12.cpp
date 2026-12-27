@@ -3,9 +3,7 @@
 
 //Approach -01(Brute Force)
 //But By this approach time limit exceeded
-#include<iostream>
-#include<vector>
-#include<algorithm>
+#include<bits/stdc++.h>
 using namespace std;
 
 class Solution {
@@ -42,6 +40,29 @@ public:
     }
 };
 
+
+//Date = 27-12-2026
+//Approach Three:
+//Using Unordered map:
+//TC = O(n)
+//Sc = O(1):
+class Solution {
+public:
+    bool containsDuplicate(vector<int>& nums) {
+        unordered_map<int,int> ans;
+        for(int i = 0;i<nums.size();i++){
+            ans[nums[i]]++;
+        }
+
+        //Check the frequency of each element
+        for(auto it : ans){
+            if(it.second>1){
+                return true;
+            }
+        }
+        return false;
+    }
+};
 int main() {
     Solution s;
     vector<int> nums = {};
